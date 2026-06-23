@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { StatusDot } from "@/components/dashboard/Primitives";
 import { endpoints } from "@/lib/api";
+import Pagination from "@/components/dashboard/Pagination";
 import { fmtPercent } from "@/lib/format";
 import { BOX_STATUS } from "@/constants/testIds/autoqc";
 
@@ -106,6 +107,8 @@ export default function BoxStatus() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [lineFilter, setLineFilter] = useState("all");
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
 
   useEffect(() => {
     endpoints.boxes().then(setAll).catch(() => {});
@@ -127,6 +130,15 @@ export default function BoxStatus() {
       return true;
     });
   }, [all, statusFilter, lineFilter, search]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [statusFilter, lineFilter, search]);
+
+  const totalPages = Math.ceil(rows.length / itemsPerPage);
+  const paginatedRows = useMemo(() => {
+    return rows.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  }, [rows, currentPage, itemsPerPage]);
 
   return (
     <div className="space-y-5">
@@ -179,7 +191,7 @@ export default function BoxStatus() {
               </tr>
             </thead>
             <tbody>
-              {rows.map((b) => <BoxRow key={b.id} b={b} />)}
+              {paginatedRows.map((b) => <BoxRow key={b.id} b={b} />)}
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={8} style={{ textAlign: "center", color: "#9CA3AF" }}>
@@ -190,6 +202,17 @@ export default function BoxStatus() {
             </tbody>
           </table>
         </div>
+
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={rows.length}
+          itemsPerPage={itemsPerPage}
+          onPageChange={setCurrentPage}
+          onItemsPerPageChange={setItemsPerPage}
+          itemsPerPageOptions={[5, 10, 20, 50]}
+          label="box"
+        />
       </div>
     </div>
   );

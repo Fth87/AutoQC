@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SectionTitle } from "@/components/dashboard/Primitives";
+import Pagination from "@/components/dashboard/Pagination";
 import { SETTINGS } from "@/constants/testIds/autoqc";
 import { toast } from "sonner";
 
@@ -8,6 +9,8 @@ export default function Settings() {
   const [reworkThreshold, setReworkThreshold] = useState("1.5");
   const [retentionDays, setRetentionDays] = useState("90");
   const [autoAlert, setAutoAlert] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(2);
 
   const users = [
     { name: "Andi Pranata", role: "Quality Engineer", access: "Full", email: "andi.p@ahm.local" },
@@ -15,6 +18,12 @@ export default function Settings() {
     { name: "Citra Wulandari", role: "QC Operator", access: "Read Only", email: "citra.w@ahm.local" },
     { name: "Dewi Rahmawati", role: "Maintenance", access: "Boxes + Alerts", email: "dewi.r@ahm.local" },
   ];
+
+  const totalPages = Math.ceil(users.length / itemsPerPage);
+  const paginatedUsers = users.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
     <div className="space-y-5">
@@ -87,7 +96,7 @@ export default function Settings() {
               </tr>
             </thead>
             <tbody>
-              {users.map((u) => (
+              {paginatedUsers.map((u) => (
                 <tr key={u.email} className="aqc-row-hover">
                   <td style={{ fontWeight: 500 }}>{u.name}</td>
                   <td style={{ color: "#5C6B7A" }}>{u.role}</td>
@@ -111,6 +120,17 @@ export default function Settings() {
             </tbody>
           </table>
         </div>
+
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={users.length}
+          itemsPerPage={itemsPerPage}
+          onPageChange={setCurrentPage}
+          onItemsPerPageChange={setItemsPerPage}
+          itemsPerPageOptions={[2, 4, 10]}
+          label="pengguna"
+        />
       </div>
     </div>
   );

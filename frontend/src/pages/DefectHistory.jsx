@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { endpoints } from "@/lib/api";
+import Pagination from "@/components/dashboard/Pagination";
 import { fmtTime, fmtDate, DEFECT_COLORS } from "@/lib/format";
 import { NGBadge } from "@/components/dashboard/Primitives";
 import { DEFECT_HISTORY } from "@/constants/testIds/autoqc";
@@ -96,6 +97,8 @@ export default function DefectHistory() {
   const [type, setType] = useState("all");
   const [line, setLine] = useState("all");
   const [box, setBox] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(15);
 
   useEffect(() => {
     endpoints.lines().then(setLines);
@@ -111,7 +114,10 @@ export default function DefectHistory() {
         box_id: box === "all" ? undefined : box,
         limit: 200,
       })
-      .then(setDefects);
+      .then((d) => {
+        setDefects(d);
+        setCurrentPage(1);
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type, line, box]);
 
@@ -123,6 +129,11 @@ export default function DefectHistory() {
     () => [{ value: "all", label: "Semua Box" }, ...boxes.map((b) => ({ value: b.id, label: b.id }))],
     [boxes]
   );
+
+  const totalPages = Math.ceil(defects.length / itemsPerPage);
+  const paginatedDefects = useMemo(() => {
+    return defects.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+  }, [defects, currentPage, itemsPerPage]);
 
   return (
     <div className="aqc-card" style={{ padding: 20 }}>
@@ -155,7 +166,7 @@ export default function DefectHistory() {
             </tr>
           </thead>
           <tbody>
-            {defects.map((d) => <DefectRow key={d.id} d={d} />)}
+            {paginatedDefects.map((d) => <DefectRow key={d.id} d={d} />)}
             {defects.length === 0 && (
               <tr>
                 <td colSpan={9} style={{ textAlign: "center", color: "#9CA3AF" }}>
@@ -166,6 +177,17 @@ export default function DefectHistory() {
           </tbody>
         </table>
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={defects.length}
+        itemsPerPage={itemsPerPage}
+        onPageChange={setCurrentPage}
+        onItemsPerPageChange={setItemsPerPage}
+        itemsPerPageOptions={[10, 15, 30, 50, 100]}
+        label="defect"
+      />
     </div>
   );
 }

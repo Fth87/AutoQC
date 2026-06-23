@@ -1,7 +1,11 @@
 # AutoQC - Quality Control Monitoring System
 
-AutoQC adalah sistem monitoring Quality Control yang terdiri dari:
-- **Frontend**: Aplikasi web SPA berbasis React.js (menggunakan Tailwind CSS, Craco, dan SWR/Axios) yang dikelola menggunakan **pnpm**.
+AutoQC adalah sistem monitoring Quality Control. Proyek ini mendukung dua mode operasional:
+1. **Standalone Mode (Direkomendasikan/Default)**: Frontend berjalan secara mandiri 100% di browser. Seluruh dummy data dan operasi CRUD (seperti menandai alert terbaca) dikelola langsung di sisi klien menggunakan `localStorage` dengan simulasi latensi jaringan (100ms). **Tidak membutuhkan database MongoDB maupun backend server Python untuk berjalan.**
+2. **Full-Stack Mode**: Menggunakan backend FastAPI dan database MongoDB lokal untuk penyimpanan persisten.
+
+Komponen proyek:
+- **Frontend**: Aplikasi web SPA berbasis React.js (menggunakan Tailwind CSS, Craco, dan SWR) yang dikelola menggunakan **pnpm**.
 - **Backend**: REST API berbasis FastAPI (Python 3.12, MongoDB dengan Motor AsyncIO) yang dikelola menggunakan **uv**.
 - **Database**: MongoDB yang dijalankan melalui Docker.
 
@@ -71,13 +75,26 @@ DISABLE_ESLINT_PLUGIN=true
 
 ## 🖥️ Cara Menjalankan Aplikasi
 
-### Langkah 1: Jalankan MongoDB
+### Pilihan A: Mode Standalone (Tercepat & Direkomendasikan)
+Cukup jalankan frontend dev server saja. Aplikasi akan otomatis menggunakan simulasi basis data di browser.
+```bash
+cd frontend
+pnpm run start
+```
+Aplikasi frontend akan terbuka di browser Anda pada alamat [http://localhost:3000](http://localhost:3000) dan siap digunakan sepenuhnya.
+
+---
+
+### Pilihan B: Mode Full-Stack
+Jika Anda ingin menguji integrasi backend FastAPI dengan database MongoDB nyata:
+
+#### Langkah 1: Jalankan MongoDB (Docker)
 Pastikan kontainer Docker MongoDB Anda berjalan:
 ```bash
 docker start mongodb
 ```
 
-### Langkah 2: Jalankan Backend Server
+#### Langkah 2: Jalankan Backend Server
 Dari direktori `backend`, jalankan server FastAPI menggunakan `uv run`:
 ```bash
 cd backend
@@ -85,13 +102,12 @@ uv run fastapi dev server.py --host 127.0.0.1 --port 8000
 ```
 Server akan berjalan di [http://localhost:8000](http://localhost:8000). Saat pertama kali dijalankan, server secara otomatis akan memasukkan data awal (seeding) ke dalam database MongoDB.
 
-### Langkah 3: Jalankan Frontend Dev Server
-Dari direktori `frontend`, jalankan aplikasi React menggunakan `pnpm`:
+#### Langkah 3: Jalankan Frontend Dev Server
+Ubah konfigurasi berkas `frontend/.env` jika ingin menyambungkan ke backend nyata (pastikan `REACT_APP_BACKEND_URL` diarahkan ke backend server Anda), lalu jalankan frontend:
 ```bash
 cd frontend
 pnpm run start
 ```
-Aplikasi frontend akan terbuka di browser Anda pada alamat [http://localhost:3000](http://localhost:3000).
 
 ---
 

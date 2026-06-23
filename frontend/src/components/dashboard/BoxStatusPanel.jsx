@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { StatusDot, SectionTitle } from "@/components/dashboard/Primitives";
+import Pagination from "@/components/dashboard/Pagination";
 import { fmtPercent } from "@/lib/format";
 import { DASH } from "@/constants/testIds/autoqc";
 
@@ -29,6 +31,15 @@ function SummaryStat({ label, value, color = "#1A1A2E", dot = false }) {
 }
 
 export default function BoxStatusPanel({ boxes, summary }) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
+
+  const totalPages = Math.ceil(boxes.length / itemsPerPage);
+  const paginatedBoxes = boxes.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <section className="aqc-card xl:col-span-7" style={{ padding: 20 }}>
       <SectionTitle
@@ -67,7 +78,7 @@ export default function BoxStatusPanel({ boxes, summary }) {
             </tr>
           </thead>
           <tbody>
-            {boxes.map((b) => (
+            {paginatedBoxes.map((b) => (
               <tr key={b.id} className="aqc-row-hover" data-testid={DASH.boxStatusRow(b.id)}>
                 <td style={{ fontWeight: 500 }}>{b.id}</td>
                 <td style={{ color: "#5C6B7A" }}>{b.line}</td>
@@ -104,6 +115,17 @@ export default function BoxStatusPanel({ boxes, summary }) {
           </tbody>
         </table>
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={boxes.length}
+        itemsPerPage={itemsPerPage}
+        onPageChange={setCurrentPage}
+        onItemsPerPageChange={setItemsPerPage}
+        itemsPerPageOptions={[5, 10, 15, 25]}
+        label="box"
+      />
     </section>
   );
 }

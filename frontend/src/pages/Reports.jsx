@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { endpoints } from "@/lib/api";
 import { SectionTitle } from "@/components/dashboard/Primitives";
+import Pagination from "@/components/dashboard/Pagination";
 import { fmtDateTime } from "@/lib/format";
 import { REPORTS } from "@/constants/testIds/autoqc";
 import { Download, FileText, FileSpreadsheet, FileType2 } from "lucide-react";
@@ -14,11 +15,19 @@ const ICONS = {
 
 export default function Reports() {
   const [reports, setReports] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(4);
 
   useEffect(() => {
     endpoints.reports().then(setReports);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const totalPages = Math.ceil(reports.length / itemsPerPage);
+  const paginatedReports = reports.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
   return (
     <div className="space-y-5">
@@ -43,7 +52,7 @@ export default function Reports() {
               </tr>
             </thead>
             <tbody>
-              {reports.map((r) => {
+              {paginatedReports.map((r) => {
                 const Icon = ICONS[r.format] || FileText;
                 return (
                   <tr key={r.id} className="aqc-row-hover">
@@ -93,6 +102,17 @@ export default function Reports() {
             </tbody>
           </table>
         </div>
+
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={reports.length}
+          itemsPerPage={itemsPerPage}
+          onPageChange={setCurrentPage}
+          onItemsPerPageChange={setItemsPerPage}
+          itemsPerPageOptions={[2, 4, 10, 20]}
+          label="laporan"
+        />
       </div>
     </div>
   );

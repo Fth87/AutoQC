@@ -20,7 +20,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     endpoints.kpi().then(setKpi).catch(() => {});
-    endpoints.boxes().then((b) => setBoxes(b.slice(0, TOP_BOX_LIMIT))).catch(() => {});
+    endpoints.boxes().then(setBoxes).catch(() => {});
     endpoints.boxesSummary().then(setBoxSummary).catch(() => {});
     endpoints.topDefects().then(setTop).catch(() => {});
     endpoints.trend(TREND_DAYS).then(setTrend).catch(() => {});
