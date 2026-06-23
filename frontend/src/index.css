@@ -1,0 +1,228 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* AutoQC design tokens */
+    --aqc-bg: #ffffff;
+    --aqc-surface: #f8f9fa;
+    --aqc-primary: #1565c0;
+    --aqc-primary-hover: #0d47a1;
+    --aqc-primary-soft: #e3f2fd;
+    --aqc-text: #1a1a2e;
+    --aqc-text-secondary: #5c6b7a;
+    --aqc-text-meta: #9ca3af;
+    --aqc-border: #e5e7eb;
+    --aqc-status-ok: #16a34a;
+    --aqc-status-warn: #d97706;
+    --aqc-status-err: #dc2626;
+    --aqc-hover-row: #f0f7ff;
+
+    /* shadcn variables remapped to AutoQC palette so default components match */
+    --background: 0 0% 100%;
+    --foreground: 240 22% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 22% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 22% 14%;
+    --primary: 212 79% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 17% 98%;
+    --secondary-foreground: 240 22% 14%;
+    --muted: 210 17% 98%;
+    --muted-foreground: 213 11% 42%;
+    --accent: 210 100% 95%;
+    --accent-foreground: 212 79% 41%;
+    --destructive: 0 73% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 212 79% 41%;
+    --radius: 0.5rem;
+    --chart-1: 0 84% 60%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 215 14% 65%;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family:
+        "IBM Plex Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--aqc-bg);
+    color: var(--aqc-text);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+code,
+.aqc-mono {
+    font-family: "IBM Plex Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .aqc-card {
+        background: #ffffff;
+        border: 1px solid var(--aqc-border);
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        transition:
+            box-shadow 150ms ease,
+            transform 150ms ease;
+    }
+    .aqc-card:hover {
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .aqc-section-title {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--aqc-text);
+    }
+    .aqc-meta-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--aqc-text-secondary);
+    }
+    .aqc-link {
+        color: var(--aqc-primary);
+        font-weight: 500;
+        font-size: 13px;
+        transition: color 150ms ease;
+    }
+    .aqc-link:hover {
+        color: var(--aqc-primary-hover);
+        text-decoration: underline;
+    }
+    .aqc-row-hover:hover {
+        background: var(--aqc-hover-row);
+    }
+    .aqc-ng-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--aqc-status-err);
+        color: #fff;
+        font-weight: 600;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        letter-spacing: 0.04em;
+    }
+    .aqc-status-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+    .aqc-table th {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--aqc-text-meta);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-align: left;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--aqc-border);
+        background: #fff;
+    }
+    .aqc-table td {
+        font-size: 13px;
+        color: var(--aqc-text);
+        padding: 0 16px;
+        height: 44px;
+        border-bottom: 1px solid var(--aqc-border);
+    }
+    .aqc-input {
+        height: 36px;
+        border: 1px solid var(--aqc-border);
+        border-radius: 6px;
+        background: #fff;
+        padding: 0 12px;
+        font-size: 13px;
+        color: var(--aqc-text);
+        transition: border-color 150ms ease;
+    }
+    .aqc-input:focus {
+        outline: none;
+        border-color: var(--aqc-primary);
+        box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+    }
+    .aqc-btn-primary {
+        height: 36px;
+        padding: 0 16px;
+        background: var(--aqc-primary);
+        color: #fff;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 13px;
+        transition: background 150ms ease;
+    }
+    .aqc-btn-primary:hover {
+        background: var(--aqc-primary-hover);
+    }
+    .aqc-btn-ghost {
+        height: 36px;
+        padding: 0 14px;
+        color: var(--aqc-text);
+        border: 1px solid var(--aqc-border);
+        border-radius: 6px;
+        background: #fff;
+        font-weight: 500;
+        font-size: 13px;
+        transition:
+            background 150ms ease,
+            border-color 150ms ease;
+    }
+    .aqc-btn-ghost:hover {
+        background: var(--aqc-surface);
+        border-color: #d1d5db;
+    }
+}
+
+/* Custom focus outline */
+*:focus-visible {
+    outline: 2px solid var(--aqc-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Recharts adjustments */
+.recharts-cartesian-axis-tick text {
+    fill: var(--aqc-text-meta);
+    font-size: 11px;
+}
+.recharts-default-tooltip {
+    border-radius: 6px !important;
+    border: 1px solid var(--aqc-border) !important;
+    font-family: "IBM Plex Sans", sans-serif !important;
+    font-size: 12px !important;
+}
